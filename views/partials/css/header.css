@@ -1,0 +1,76 @@
+:root {
+  --accent-color: #1D5BC0;
+  --black1: #000000;
+  --black2: #28282B;
+  --border-color: #D2D2D2;
+  --tag-background: #E3E3E3;
+}
+
+#header {
+  height: 6.25rem;
+  width: 100%;
+}
+
+#header-row {
+  height: 100%;
+}
+
+#title {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+  font-size: 2rem;
+  font-weight: 600;
+  font-style: normal;
+}
+
+#picsbay:hover {
+  cursor: pointer;
+}
+
+#navigation {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#nav {
+  font-size: 1.25rem;
+  display: inline-block;
+  position: relative;
+  color: var(--black2);
+
+}
+
+#nav::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1.5px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--black2);
+  transition: transform 0.15s ease-out;
+}
+
+#nav:hover {
+  cursor: pointer;
+}
+
+#nav:hover::after {
+  transform: scaleX(1);
+}
+
+#search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#search-icn:hover {
+  cursor: pointer;
+}

@@ -1,0 +1,92 @@
+<style>
+    :root {
+        --accent-color: #1D5BC0;
+        --black1: #000000;
+        --black2: #28282B;
+        --border-color: #D8D8D8;
+        --tag-background: #E3E3E3;
+    }
+
+    #filter-bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 2rem;
+        margin: 0.5rem 0;
+        max-height: 2.5rem;
+    }
+
+    #filter-button {
+        background-color: var(--black2);
+        display: flex;
+        justify-content: center;
+        color: white;
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        cursor: pointer;
+        margin-right: 2rem;
+    }
+
+    #filter-button:hover {
+        background-color: var(--accent-color);
+    }
+
+    #suggestion-tags {
+        display: inline-flex;
+    }
+
+    #tags {
+        background-color: var(--border-color);
+        display: flex;
+        justify-content: center;
+        color: var(--black2);
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        cursor: pointer;
+        margin: 0 0.25rem;
+    }
+
+    #tags-outline {
+        display: flex;
+        border: var(--border-color);
+        border-style: solid;
+        border-width: 2px;
+        justify-content: center;
+        color: var(--black2);
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        cursor: pointer;
+        margin: 0 0.25rem;
+    }
+
+    #tags-outline:hover{
+        background-color: var(--border-color);
+    }
+</style>
+
+
+<div id="filter-bar">
+    <div id="filter-button"><span>FILTER</span><span class="material-symbols-outlined">
+            filter_alt
+        </span></div>
+    <div id="suggestion-tags">
+
+        <% let animals=['Lion','Rhinoceros','Tiger','Panther','Wild Boar','Giraffe', 'Hippopotamus'
+            ,'Crocodile','Guinea pig','Pink panther' ] %>
+
+            <% for (let i=0;i<=3;i++){ %>
+                <div id="tags">
+                    <div>
+                        <%= animals[i] %>
+                    </div>
+                </div>
+                <% } %>
+
+                    <% for (let i=0;i<=8;i++){ %>
+                        <div id="tags-outline">
+                            <div>
+                                <%= animals[i] %>
+                            </div>
+                        </div>
+                        <% } %>
+    </div>
+</div>

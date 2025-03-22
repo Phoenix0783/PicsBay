@@ -17,3 +17,11 @@ app.get('/',(req,res)=>{
 app.get('/Category',(req,res)=>{
   res.render('category')
 })
+
+app.get('/Search-result',(req,res)=>{
+  res.render('search-result')
+})
+
+app.get('/Category_wise',(req,res)=>{
+  res.render('category_wise.ejs')
+})

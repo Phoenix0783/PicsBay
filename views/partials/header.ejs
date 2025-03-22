@@ -78,22 +78,22 @@
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
 
+<link href=
+"https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
 <div id="header">
   <div class="container-fluid" style="padding: 0 3rem;">
     <div id="header-row" class="row">
       <div id="title" class="col-1">
-        <p id="picsbay">PicsBay</p>
+        <p id="picsbay" onclick="window.location='/'">PicsBay</p>
       </div>
       <div id="navigation" class="col">
         <div class="row">
-          <div id="nav" class="col">Explore</div>
-          <div id="nav" class="col"> Category</div>
+          <div id="nav" class="col" onclick="window.location='/'">Explore</div>
+          <div id="nav" class="col" onclick="window.location='/Category_wise'"> Category</div>
         </div>
       </div>
       <div id="search-icon" class="col-1" ">
-        <span id="search-icn" class="material-symbols-outlined">
-          search
-          </span>
+          <span onclick="window.location='/Search-result'" id="search-icn" class="material-icons">search</span>
       </div>
     </div>
   </div>

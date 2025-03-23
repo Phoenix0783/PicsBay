@@ -7,13 +7,48 @@
         *{
   font-family: "Poppins", sans-serif;
 }
-    </style>
+
+:root {
+  --accent-color: #1D5BC0;
+  --black1: #000000;
+  --black2: #28282B;
+  --border-color: #D2D2D2;
+  --tag-background: #E3E3E3;
+}
+
+
+#category-title{
+color: var(--black2);
+font-size: 2rem;
+font-weight: 500;
+padding: 0 2rem;
+margin-bottom: 1rem;
+}
+
+@media screen and (max-width: 1290px) {
+        #category-title{
+            padding: 0 1rem;
+            font-size: 1.7rem;
+            display: none;
+        }  
+    }
+
+    @media screen and (max-width: 1290px) {
+        #category-title{
+          
+            display: block;
+        }  
+    }
+
+</style>
 
         <title>Categories</title>
 </head>
 
 <body>
     <%- include('partials/header.ejs'); %>
+
+    <div id="category-title">Categories</div>
 
     <%- include('partials/category-tiles.ejs'); %>
 

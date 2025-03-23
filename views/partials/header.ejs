@@ -11,9 +11,16 @@
     height: 6.25rem;
     width: 100%;
   }
+  @media screen and (max-width:550px) {
+        #header {
+            height: 5rem;
+        }
+    }
 
   #header-row {
     height: 100%;
+    display: flex;
+    justify-content: space-between;
   }
 
   #title {
@@ -37,6 +44,12 @@
     align-items: center;
     justify-content: center;
   }
+
+  @media screen and (max-width:550px) {
+        #navigation {
+            display: none;
+        }
+    }
 
   #nav {
     font-size: 1.25rem;

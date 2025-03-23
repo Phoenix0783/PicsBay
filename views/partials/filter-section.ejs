@@ -14,6 +14,7 @@
         margin: 0.5rem 0;
         max-height: 2.5rem;
     }
+   
 
     #filter-button {
         background-color: var(--black2);
@@ -28,6 +29,12 @@
 
     #filter-button:hover {
         background-color: var(--accent-color);
+    }
+    @media screen and (max-width: 550px) {
+        #filter-bar{
+            display: none;
+        }
+        
     }
 
     #suggestion-tags {

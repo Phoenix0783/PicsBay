@@ -1,0 +1,75 @@
+<style>
+
+
+
+    :root {
+        --accent-color: #1D5BC0;
+        --black1: #000000;
+        --black2: #28282B;
+        --border-color: #D8D8D8;
+        --tag-background: #E3E3E3;
+    }
+
+    
+    #tags{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin: 0.5rem 1rem;
+        background-color: white;
+    }
+
+    #tag_item{
+        background-color: var(--tag-background);
+        font-size: 1rem;
+        margin: 0 0.5rem;
+        /* border: solid;
+        border-color: var(--border-color); */
+        padding: 0.4rem 1.2rem  ;
+        border-radius: 8px;
+        letter-spacing: 1px;
+        cursor: pointer;
+    }
+    #tag_item_outlined{
+
+        font-size: 1rem;
+        margin: 0 0.5rem;
+        border: solid;
+        border-color: var(--border-color); 
+        border-width: 0.5px;
+        padding: 0.4rem 1.2rem  ;
+        border-radius: 8px;
+        letter-spacing: 1px;
+        cursor: pointer;
+    }
+
+    @media screen and (max-width: 1290px) {
+       
+       #tags {
+           display: none;
+       }
+   }
+   @media screen and (max-width:550px) {
+       #tags{
+           display:flex;
+       }
+   }
+
+    
+</style>
+
+
+
+<div id="tags">
+    <% let category_data = ["WILDLIFE","LIFESTYLE",] %>
+            
+    <% for(var i =0;i<`${category_data.length}`;i++){%>
+        <div onclick="window.location='/Category'" id="tag_item"><%= category_data[i] %></div>
+    <% } %>
+
+    <% let category_data_outlined = ["ANIME","WEBTOON",] %>
+            
+    <% for(var i =0;i<`${category_data_outlined.length}`;i++){%>
+        <div onclick="window.location='/Category'" id="tag_item_outlined"><%= category_data_outlined[i] %></div>
+    <% } %>
+</div>

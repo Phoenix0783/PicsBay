@@ -1,113 +1,26 @@
-<style>
-  :root {
-    --accent-color: #1D5BC0;
-    --black1: #000000;
-    --black2: #28282B;
-    --border-color: #D2D2D2;
-    --tag-background: #E3E3E3;
-  }
+<header class="topbar">
+  <div class="container navbar">
+    <a href="/" class="brand">Pics<span>Bay</span></a>
 
-  #header {
-    height: 6.25rem;
-    width: 100%;
-  }
-  @media screen and (max-width:550px) {
-        #header {
-            height: 5rem;
-        }
-    }
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="/" class="active">Explore</a>
+      <a href="/categories">Categories</a>
+    </nav>
 
-  #header-row {
-    height: 100%;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  #title {
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent-color);
-    font-size: 2rem;
-    font-weight: 600;
-    font-style: normal;
-  }
-
-  #picsbay:hover {
-    cursor: pointer;
-  }
-
-  #navigation {
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  @media screen and (max-width:550px) {
-        #navigation {
-            display: none;
-        }
-    }
-
-  #nav {
-    font-size: 1.25rem;
-    display: inline-block;
-    position: relative;
-    color: var(--black2);
-
-  }
-
-  #nav::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 1.5px;
-    bottom: 0;
-    left: 0;
-    background-color: var(--black2);
-    transition: transform 0.15s ease-out;
-  }
-
-  #nav:hover {
-    cursor: pointer;
-  }
-
-  #nav:hover::after {
-    transform: scaleX(1);
-  }
-
-  #search-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  #search-icn:hover {
-    cursor: pointer;
-  }
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
-
-<link href=
-"https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-<div id="header">
-  <div class="container-fluid" style="padding: 0 3rem;">
-    <div id="header-row" class="row">
-      <div id="title" class="col-1">
-        <p id="picsbay" onclick="window.location='/'">PicsBay</p>
-      </div>
-      <div id="navigation" class="col">
-        <div class="row">
-          <div id="nav" class="col" onclick="window.location='/'">Explore</div>
-          <div id="nav" class="col" onclick="window.location='/Category_wise'"> Category</div>
-        </div>
-      </div>
-      <div id="search-icon" class="col-1" ">
-          <span onclick="window.location='/Search-result'" id="search-icn" class="material-icons">search</span>
-      </div>
-    </div>
+    <form class="searchbar" action="/search" method="GET">
+      <input
+        type="search"
+        name="q"
+        value="<%= typeof query !== 'undefined' && query ? query : '' %>"
+        aria-label="Search images"
+        placeholder="Search photos..."
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <span aria-hidden="true">◐</span>
+      <span class="theme-toggle-label">Dark mode</span>
+    </button>
   </div>
-</div>
+</header>

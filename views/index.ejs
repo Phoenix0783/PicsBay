@@ -1,25 +1,44 @@
-<html>
-
-<head>
-
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <%- include('partials/links') %>
-    <style>
-        *{
-  font-family: "Poppins", sans-serif;
-}
-    </style>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <%- include('partials/header', { query }) %>
 
-        <title>Art gallery</title>
-</head>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-panel">
+            <div class="hero-inner">
+              <span class="eyebrow">A world of photography</span>
+              <h1>Find a fresh perspective.</h1>
+              <p>Explore beautiful photographs from creators around the world, or browse a collection that catches your eye.</p>
+              <div class="hero-actions">
+                <a href="#gallery" class="primary-btn">
+                  Explore the gallery
+                  <svg class="hero-action-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10 3.5v12m0 0 4.5-4.5M10 15.5l-4.5-4.5" />
+                  </svg>
+                </a>
+                <a href="/categories" class="secondary-btn">
+                  Browse collections
+                  <svg class="hero-action-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M6 14 14.5 5.5M7 5.5h7.5V13" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<body>
-    <%- include('partials/header.ejs'); %>
-
-    <%- include('partials/explore_button.ejs'); %>
-
-    <%- include('partials/index_button.ejs'); %>
-
-
-    <%- include('partials/images.ejs'); %>
-
+      <div id="gallery">
+        <%- include('partials/images', { images, pageTitle: 'A little inspiration', activeCategory: '', showProviderCredit: false }) %>
+      </div>
+    </main>
+  </body>
 </html>

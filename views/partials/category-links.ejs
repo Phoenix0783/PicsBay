@@ -1,0 +1,17 @@
+<%
+  const categoryItems = [
+    'Nature', 'Wildlife', 'Travel', 'Architecture', 'Animals', 'Birds',
+    'Ocean', 'Mountains', 'Forest', 'City', 'People', 'Portrait',
+    'Food', 'Fashion', 'Lifestyle', 'Technology', 'Sports', 'Flowers',
+    'Space', 'Cars', 'Art', 'Music', 'Buildings', 'Sunset'
+  ];
+  const selectedCategoryName = String(typeof selectedCategory !== 'undefined' ? selectedCategory : '').toLowerCase();
+%>
+
+<div class="collection-list">
+  <% categoryItems.forEach((item) => { %>
+    <a class="collection-chip <%= selectedCategoryName === item.toLowerCase() ? 'active' : '' %>" href="/category?q=<%= encodeURIComponent(item) %>">
+      <span><%= item %></span><span class="collection-arrow" aria-hidden="true">↗</span>
+    </a>
+  <% }); %>
+</div>

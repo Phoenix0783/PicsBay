@@ -1,26 +1,34 @@
-<html>
-
-<head>
-
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <%- include('partials/links') %>
-    <style>
-        *{
-  font-family: "Poppins", sans-serif;
-}
-    </style>
+    <title><%= category || 'Category' %></title>
+  </head>
+  <body>
+    <%- include('partials/header', { query: query || 'nature' }) %>
 
-        <title>Categories</title>
-</head>
+    <main class="container collections-page category-results-page">
+      <section class="collections-browser" aria-labelledby="collection-heading">
+        <div class="collections-heading">
+          <div>
+            <span class="section-kicker">Explore the collection</span>
+            <h1 id="collection-heading"><%= category || 'Category' %> photos</h1>
+          </div>
+          <a class="browse-all-link" href="/categories">Browse all categories <span aria-hidden="true">↗</span></a>
+        </div>
+        <%- include('partials/category-links', { selectedCategory: category }) %>
+      </section>
 
-<body>
-    <%- include('partials/header.ejs'); %>
-
-    <%- include('partials/category-title.ejs'); %>
-
-    <%- include('partials/filter-section.ejs'); %>
-
-    <%- include('partials/index_button.ejs'); %>
-
-    <%- include('partials/images.ejs'); %>
-
+      <div class="collections-gallery-heading">
+        <div>
+          <span class="section-kicker">Selected for you</span>
+          <h2>Photos about <%= category || 'this topic' %></h2>
+        </div>
+        <a href="https://pixabay.com/" target="_blank" rel="noreferrer">Photos provided by Pixabay <span aria-hidden="true">↗</span></a>
+      </div>
+      <%- include('partials/images', { images, showControls: false, showProviderCredit: false, imageOnly: true }) %>
+    </main>
+  </body>
 </html>

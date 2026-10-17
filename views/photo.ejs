@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <%- include('partials/links') %>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <%- include('partials/header', { query: query || 'nature' }) %>
+
+    <main class="container photo-page">
+      <% if (photo) { %>
+        <%
+          const photoTags = [...new Set(
+            (photo.description || '')
+              .split(',')
+              .map((tag) => tag.trim())
+              .filter((tag) => tag && tag.toLowerCase() !== 'free photo from pixabay')
+          )];
+        %>
+        <a class="back-link" href="/search?q=<%= encodeURIComponent(query || 'nature') %>">← Back to gallery</a>
+        <article class="photo-detail">
+          <div class="photo-viewer">
+            <img class="photo-detail-image" src="<%= photo.download_url %>" alt="Photo by <%= photo.author %>" />
+            <div class="photo-zoom-controls" role="group" aria-label="Photo zoom controls">
+              <button type="button" class="photo-zoom-button" data-zoom="out" aria-label="Zoom out">−</button>
+              <span class="photo-zoom-level" aria-live="polite">100%</span>
+              <button type="button" class="photo-zoom-button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" class="photo-zoom-reset" aria-label="Reset zoom">Reset</button>
+            </div>
+          </div>
+          <div class="photo-detail-info">
+            <div>
+              <span class="eyebrow">Photo provided by Pixabay</span>
+              <h1>Photo by <%= photo.author %></h1>
+              <% if (photoTags.length) { %>
+                <div class="photo-tags" aria-label="Photo tags">
+                  <% photoTags.forEach((tag) => { %>
+                    <a class="photo-tag" href="/search?q=<%= encodeURIComponent(tag) %>"><%= tag %></a>
+                  <% }); %>
+                </div>
+              <% } %>
+              <a class="photo-attribution" href="<%= photo.sourceUrl %>" target="_blank" rel="noreferrer">View photo and photographer on Pixabay</a>
+            </div>
+            <div class="photo-actions">
+              <a class="link-btn" href="<%= photo.download_url %>" download="pixbay-photo-<%= photo.id %>.jpg">Download</a>
+              <a class="source-link" href="<%= photo.sourceUrl %>" target="_blank" rel="noreferrer">View on Pixabay ↗</a>
+            </div>
+          </div>
+        </article>
+      <% } else { %>
+        <div class="empty-state">
+          <h1><%= typeof apiError !== 'undefined' && apiError ? 'Photo service unavailable' : 'Photo not found' %></h1>
+          <p><%= typeof apiError !== 'undefined' && apiError ? (apiErrorMessage || 'Please try again shortly.') : 'This image may have been removed.' %></p>
+          <a class="link-btn" href="/">Back to explore</a>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

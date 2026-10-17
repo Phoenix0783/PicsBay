@@ -1,57 +1,45 @@
-<html>
-
-<head>
-
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <%- include('partials/links') %>
-    <style>
-        *{
-  font-family: "Poppins", sans-serif;
-}
+    <title>Browse categories</title>
+  </head>
+  <body>
+    <%- include('partials/header', { query: query || 'nature' }) %>
 
-:root {
-  --accent-color: #1D5BC0;
-  --black1: #000000;
-  --black2: #28282B;
-  --border-color: #D2D2D2;
-  --tag-background: #E3E3E3;
-}
+    <main class="container collections-page">
+      <section class="collections-intro">
+        <div class="collections-copy">
+          <span class="collections-kicker">Find your next favorite</span>
+          <h1>Explore by mood<br />and subject.</h1>
+          <p>Browse a world of photography, from quiet landscapes to vibrant city life.</p>
+        </div>
+        <div class="collections-mark" aria-hidden="true">
+          <span>24</span>
+          <small>ways to explore</small>
+        </div>
+      </section>
 
-
-#category-title{
-color: var(--black2);
-font-size: 2rem;
-font-weight: 500;
-padding: 0 2rem;
-margin-bottom: 1rem;
-}
-
-@media screen and (max-width: 1290px) {
-        #category-title{
-            padding: 0 1rem;
-            font-size: 1.7rem;
-            display: none;
-        }  
-    }
-
-    @media screen and (max-width: 1290px) {
-        #category-title{
-          
-            display: block;
-        }  
-    }
-
-</style>
-
-        <title>Categories</title>
-</head>
-
-<body>
-    <%- include('partials/header.ejs'); %>
-
-    <div id="category-title">Categories</div>
-
-    <%- include('partials/category-tiles.ejs'); %>
-
-    <%- include('partials/images.ejs'); %>
-
+      <section class="collections-browser" aria-labelledby="collection-heading">
+        <div class="collections-heading">
+          <div>
+            <span class="section-kicker">Curated for you</span>
+            <h2 id="collection-heading">Choose a collection</h2>
+          </div>
+          <span class="collection-count">24 collections</span>
+        </div>
+        <%- include('partials/category-links', { selectedCategory: query }) %>
+      </section>
+      <div class="collections-gallery-heading">
+        <div>
+          <span class="section-kicker">A little inspiration</span>
+          <h2>Fresh from the community</h2>
+        </div>
+        <a href="https://pixabay.com/" target="_blank" rel="noreferrer">Photos provided by Pixabay <span aria-hidden="true">↗</span></a>
+      </div>
+      <%- include('partials/images', { images, showControls: false, showProviderCredit: false, imageOnly: true }) %>
+    </main>
+  </body>
 </html>

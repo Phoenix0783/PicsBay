@@ -1,46 +1,68 @@
 <style>
+    #buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1.5rem auto 1rem;
+        padding: 0 2rem;
+    }
+
+    #tile {
+        min-width: 10.5rem;
+        padding: 0.9rem 1.5rem;
+        color: var(--black2);
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 999px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        user-select: none;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.18rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #tile:hover {
+        background: var(--black2);
+        color: white;
+        transform: translateY(-2px);
+    }
+
     @media screen and (max-width: 1290px) {
         #buttons {
             display: none;
         }
-        
     }
     @media screen and (max-width:550px) {
         #buttons {
-            display:flex;
+            display: flex;
+            width: 100%;
+            height: auto;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            padding: 0 1rem;
         }
-      
-        #buttons{
-        width: 100%;
-        height: auto;
 
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: space-evenly;
-        padding: 0 0rem;
-    }
-
-    
-    #tile{
-        width: 14.5rem;
-        height: 3.5rem;
-        color: var(--tag-background);
-        margin: 0.375rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 0.5rem;
-        user-select: none;
-        font-size: 1rem;
-        cursor: pointer;
-        letter-spacing: 2px;
-        background-color: var(--black2);
-    }
+        #tile {
+            width: 14.5rem;
+            min-width: auto;
+            height: 3.5rem;
+            color: white;
+            background-color: var(--black2);
+            border: none;
+            border-radius: 0.9rem;
+            font-size: 0.88rem;
+            letter-spacing: 0.12rem;
+        }
     }
 </style>
 
 <div id="buttons">
     <div id="tile">EXPLORE</div>
     <div id="tile">CATEGORIES</div>
-    </div>
+</div>

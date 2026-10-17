@@ -1,74 +1,73 @@
 <style>
-
-
-
     :root {
         --accent-color: #1D5BC0;
+        --accent-soft: #eaf1ff;
         --black1: #000000;
         --black2: #28282B;
-        --border-color: #D8D8D8;
-        --tag-background: #E3E3E3;
+        --border-color: #dfe5ec;
+        --tag-background: #eef2f8;
     }
 
-    
-    #tags{
+    #tags {
         display: flex;
-        flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
-        margin: 0.5rem 1rem;
-        background-color: white;
+        gap: 0.75rem;
+        padding: 0.75rem 2rem 0;
+        margin: 0 auto 1.25rem;
     }
 
-    #tag_item{
-        background-color: var(--tag-background);
-        font-size: 1rem;
-        margin: 0 0.5rem;
-        /* border: solid;
-        border-color: var(--border-color); */
-        padding: 0.4rem 1.2rem  ;
-        border-radius: 8px;
-        letter-spacing: 1px;
+    #tag_item,
+    #tag_item_outlined {
+        font-size: 0.84rem;
+        font-weight: 600;
+        letter-spacing: 0.08rem;
+        padding: 0.7rem 1.2rem;
+        border-radius: 999px;
         cursor: pointer;
+        transition: all 0.2s ease;
     }
-    #tag_item_outlined{
 
-        font-size: 1rem;
-        margin: 0 0.5rem;
-        border: solid;
-        border-color: var(--border-color); 
-        border-width: 0.5px;
-        padding: 0.4rem 1.2rem  ;
-        border-radius: 8px;
-        letter-spacing: 1px;
-        cursor: pointer;
+    #tag_item {
+        background: linear-gradient(135deg, var(--accent-soft), #ffffff);
+        border: 1px solid rgba(29, 91, 192, 0.1);
+        color: var(--black2);
+    }
+
+    #tag_item:hover,
+    #tag_item_outlined:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 20px rgba(17, 25, 40, 0.08);
+    }
+
+    #tag_item_outlined {
+        border: 1px solid var(--border-color);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--black2);
     }
 
     @media screen and (max-width: 1290px) {
-       
-       #tags {
-           display: none;
-       }
-   }
-   @media screen and (max-width:550px) {
-       #tags{
-           display:flex;
-       }
-   }
-
-    
+        #tags {
+            display: none;
+        }
+    }
+    @media screen and (max-width:550px) {
+        #tags {
+            display: flex;
+            padding: 0.5rem 1rem 0;
+        }
+    }
 </style>
 
-
-
 <div id="tags">
-    <% let category_data = ["WILDLIFE","LIFESTYLE",] %>
-            
+    <% let category_data = ["WILDLIFE","LIFESTYLE"] %>
+
     <% for(var i =0;i<`${category_data.length}`;i++){%>
         <div onclick="window.location='/Category'" id="tag_item"><%= category_data[i] %></div>
     <% } %>
 
-    <% let category_data_outlined = ["ANIME","WEBTOON",] %>
-            
+    <% let category_data_outlined = ["ANIME","WEBTOON"] %>
+
     <% for(var i =0;i<`${category_data_outlined.length}`;i++){%>
         <div onclick="window.location='/Category'" id="tag_item_outlined"><%= category_data_outlined[i] %></div>
     <% } %>

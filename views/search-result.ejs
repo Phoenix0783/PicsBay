@@ -1,25 +1,29 @@
-<html>
-
-<head>
-
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <%- include('partials/links') %>
-    <style>
-        *{
-  font-family: "Poppins", sans-serif;
-}
-    </style>
+    <title><%= query ? `Search results for ${query}` : 'Discover photos' %></title>
+  </head>
+  <body>
+    <%- include('partials/header', { query }) %>
 
-        <title>Categories</title>
-</head>
-
-<body>
-    <%- include('partials/header.ejs'); %>
-
-    <%- include('partials/search_text.ejs'); %>
-
-    <%- include('partials/filter-section.ejs'); %>
-    <%- include('partials/index_button.ejs'); %>
-
-    <%- include('partials/images.ejs'); %>
-
+    <main class="container">
+      <div class="gallery-controls" style="margin-top: 36px;">
+        <h2 class="page-title"><%= query ? `Search results for “${query}”` : 'Discover photos' %></h2>
+      </div>
+      <% if (query && suggestions.length) { %>
+        <section class="search-suggestions" aria-label="Related searches">
+          <span class="suggestion-label">Try searching</span>
+          <div class="suggestion-tags">
+            <% suggestions.forEach((suggestion) => { %>
+              <a class="suggestion-tag" href="/search?q=<%= encodeURIComponent(suggestion) %>"><%= suggestion %></a>
+            <% }); %>
+          </div>
+        </section>
+      <% } %>
+      <%- include('partials/images', { images, pageTitle: query ? 'Search results' : 'Discover photos', activeCategory: query.toLowerCase(), showProviderCredit: false }) %>
+    </main>
+  </body>
 </html>

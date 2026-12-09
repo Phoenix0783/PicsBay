@@ -64,7 +64,7 @@ PicsBay is a responsive photo discovery and gallery app built with Node.js, Expr
 3. In **Site configuration → Environment variables**, add `PIXABAY_API_KEY` with your Pixabay API key and enable the **Functions** scope if scopes are available. Do not commit the key or add it to the Netlify build command.
 4. Trigger a deploy. Netlify builds the function and publishes the app; the homepage and Express routes are served through the function.
 
-Netlify serves photos directly from Pixabay because function instances cannot reliably share a local image cache. Set `PIXABAY_API_KEY` for both deploy previews and production if you want photo search enabled in both.
+Netlify serves photos through a same-origin function proxy and caches successful image responses at its CDN. Set `PIXABAY_API_KEY` for both deploy previews and production if you want photo search enabled in both.
 
 ## Routes
 
@@ -81,7 +81,7 @@ Search terms are passed in the `q` query parameter. The gallery API supports `pa
 
 ## Image caching
 
-The local server caches search results in memory and downloaded image files under `public/image-cache/` for up to 24 hours. Expired entries are removed during later gallery requests. Netlify serves photos directly from Pixabay and keeps search caches only in function memory, which may be cleared when an instance is recycled.
+The local server caches search results in memory and downloaded image files under `public/image-cache/` for up to 24 hours. Expired entries are removed during later gallery requests. Netlify caches proxied image responses at its CDN and keeps search caches only in function memory, which may be cleared when an instance is recycled.
 
 ## Photo attribution
 

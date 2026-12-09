@@ -15,6 +15,7 @@ const RANDOM_QUERIES = [
 const PAGE_SIZE = 24;
 const CACHE_TTL = 24 * 60 * 60 * 1000;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_FUNCTION_IMAGE_BYTES = 4 * 1024 * 1024;
 const imageCacheDirectory = path.join(__dirname, "public", "image-cache");
 const searchCache = new Map();
 const imageDownloadCache = new Map();
@@ -24,6 +25,60 @@ let lastCacheCleanup = 0;
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/image-proxy", async (req, res) => {
+  let imageUrl;
+  try {
+    imageUrl = new URL(String(req.query.url || ""));
+  } catch {
+    return res.status(400).end();
+  }
+
+  if (
+    imageUrl.protocol !== "https:" ||
+    imageUrl.hostname !== "pixabay.com" ||
+    imageUrl.port ||
+    imageUrl.username ||
+    imageUrl.password ||
+    !imageUrl.pathname.startsWith("/get/")
+  ) {
+    return res.status(400).end();
+  }
+
+  try {
+    const response = await fetch(imageUrl, {
+      signal: AbortSignal.timeout(15000),
+      redirect: "error"
+    });
+    if (!response.ok) {
+      console.error(`Pixabay image proxy returned ${response.status}`);
+      return res.status(502).end();
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+    extensionForImage(contentType);
+    const contentLength = Number(response.headers.get("content-length"));
+    if (contentLength > MAX_FUNCTION_IMAGE_BYTES) {
+      return res.status(413).end();
+    }
+
+    const image = Buffer.from(await response.arrayBuffer());
+    if (!image.length || image.length > MAX_FUNCTION_IMAGE_BYTES) {
+      return res.status(413).end();
+    }
+
+    res.set({
+      "Content-Type": contentType.split(";")[0].trim().toLowerCase(),
+      "Cache-Control": "public, max-age=86400",
+      "Netlify-CDN-Cache-Control": "public, s-maxage=86400",
+      "X-Content-Type-Options": "nosniff"
+    });
+    return res.send(image);
+  } catch (error) {
+    console.error("Unable to proxy Pixabay image:", error.message);
+    return res.status(502).end();
+  }
+});
 
 function normalizeQuery(value, fallback = DEFAULT_QUERY) {
   return String(value || "").trim().slice(0, 100) || fallback;
@@ -135,7 +190,7 @@ async function cachePixabayImage(photo, quality = "thumbnail") {
   }
 
   if (process.env.PICSBAY_NETLIFY_FUNCTION === "true") {
-    return imageUrl.href;
+    return `/image-proxy?url=${encodeURIComponent(imageUrl.href)}`;
   }
 
   const cacheKey = `${id}:${quality}`;
@@ -295,8 +350,19 @@ async function fetchPixabayPhoto(id) {
     return null;
   }
 
-  const highQualityImageUrl = await cachePixabayImage(photo, "high");
-  const result = mapPixabayPhoto(photo, highQualityImageUrl, highQualityImageUrl);
+  let detailImageUrl;
+  try {
+    detailImageUrl = await cachePixabayImage(photo, "high");
+  } catch (error) {
+    if (error.message !== "Pixabay image download returned 429") {
+      throw error;
+    }
+
+    console.warn(`Pixabay rate-limited the high-resolution photo ${id}; falling back to its thumbnail.`);
+    detailImageUrl = await cachePixabayImage(photo, "thumbnail");
+  }
+
+  const result = mapPixabayPhoto(photo, detailImageUrl, detailImageUrl);
   photoCache.set(String(id), { photo: result, expiresAt: Date.now() + CACHE_TTL - 60 * 1000 });
   return result;
 }

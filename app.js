@@ -22,6 +22,7 @@ const photoCache = new Map();
 let lastCacheCleanup = 0;
 
 app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 function normalizeQuery(value, fallback = DEFAULT_QUERY) {
@@ -133,6 +134,10 @@ async function cachePixabayImage(photo, quality = "thumbnail") {
     throw new Error("Pixabay returned an invalid image URL");
   }
 
+  if (process.env.PICSBAY_NETLIFY_FUNCTION === "true") {
+    return imageUrl.href;
+  }
+
   const cacheKey = `${id}:${quality}`;
   const existingDownload = imageDownloadCache.get(cacheKey);
   if (existingDownload) {
@@ -192,15 +197,17 @@ async function pruneExpiredCaches() {
     return;
   }
 
-  await fs.mkdir(imageCacheDirectory, { recursive: true });
-  const cachedFiles = await fs.readdir(imageCacheDirectory);
-  await Promise.all(cachedFiles.map(async (filename) => {
-    const filePath = path.join(imageCacheDirectory, filename);
-    const stats = await fs.stat(filePath);
-    if (now - stats.mtimeMs >= CACHE_TTL) {
-      await fs.unlink(filePath);
-    }
-  }));
+  if (process.env.PICSBAY_NETLIFY_FUNCTION !== "true") {
+    await fs.mkdir(imageCacheDirectory, { recursive: true });
+    const cachedFiles = await fs.readdir(imageCacheDirectory);
+    await Promise.all(cachedFiles.map(async (filename) => {
+      const filePath = path.join(imageCacheDirectory, filename);
+      const stats = await fs.stat(filePath);
+      if (now - stats.mtimeMs >= CACHE_TTL) {
+        await fs.unlink(filePath);
+      }
+    }));
+  }
 
   for (const [key, value] of searchCache) {
     if (value.expiresAt <= now) {
@@ -413,6 +420,10 @@ app.get("/Search-result", (req, res) => {
   res.redirect(301, `/search?q=${encodeURIComponent(normalizeQuery(req.query.q, ""))}`);
 });
 
-app.listen(PORT, () => {
-  console.log(`PicsBay started on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`PicsBay started on port ${PORT}`);
+  });
+}
+
+module.exports = app;

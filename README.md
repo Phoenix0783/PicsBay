@@ -57,6 +57,15 @@ PicsBay is a responsive photo discovery and gallery app built with Node.js, Expr
 
 5. Open [http://localhost:3000](http://localhost:3000). If you configured a different `PORT`, use that port instead.
 
+## Deploy to Netlify
+
+1. Push the project to a Git provider supported by Netlify and import the repository in the Netlify dashboard.
+2. Netlify reads the build command, publish directory, function settings, and route rewrite from `netlify.toml`.
+3. In **Site configuration → Environment variables**, add `PIXABAY_API_KEY` with your Pixabay API key and enable the **Functions** scope if scopes are available. Do not commit the key or add it to the Netlify build command.
+4. Trigger a deploy. Netlify builds the function and publishes the app; the homepage and Express routes are served through the function.
+
+Netlify serves photos directly from Pixabay because function instances cannot reliably share a local image cache. Set `PIXABAY_API_KEY` for both deploy previews and production if you want photo search enabled in both.
+
 ## Routes
 
 | Route | Description |
@@ -72,7 +81,7 @@ Search terms are passed in the `q` query parameter. The gallery API supports `pa
 
 ## Image caching
 
-The server caches search results and downloaded image files for up to 24 hours in memory and under `public/image-cache/`. Expired image files are removed during later gallery requests. The cache directory is excluded from Git.
+The local server caches search results in memory and downloaded image files under `public/image-cache/` for up to 24 hours. Expired entries are removed during later gallery requests. Netlify serves photos directly from Pixabay and keeps search caches only in function memory, which may be cleared when an instance is recycled.
 
 ## Photo attribution
 
@@ -82,6 +91,9 @@ Photos are sourced from Pixabay. The app links to the corresponding Pixabay phot
 
 ```text
 app.js                 Express app, Pixabay API integration, and routes
+netlify/
+  functions/server.js  Netlify function adapter for Express
+netlify.toml           Netlify build, function, and route configuration
 public/
   gallery.js           Gallery interactions, theme toggle, zoom, and pagination
   styles.css           Responsive styling and light/dark themes
